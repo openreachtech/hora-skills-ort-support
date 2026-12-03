@@ -1,6 +1,6 @@
 ---
 name: hos-gh-release-note
-description: "Write a GitHub release note for a tag and send it — a body written for somebody deciding whether to take this version, and the range a single tag implies. Use whenever a release note is asked for, or a published one has to be rewritten. Pull request bodies, issue bodies and commit messages are not this skill's."
+description: "Write a GitHub release note for a tag and send it — a body written for somebody deciding whether to take this version, and the range a single tag implies — then leave the release's URL on its release issue. Use whenever a release note is asked for, or a published one has to be rewritten. Pull request bodies, issue bodies and commit messages are not this skill's."
 ---
 
 # GitHub release note
@@ -480,6 +480,49 @@ from afterwards.
   drafts, so the tag is still the argument to use
 - **Report the URL `gh` prints.** It is the one part of the result that is not already on the
   screen. For a draft it is the `untagged-<hash>` form rather than the tag's URL
+
+## After the note is sent
+
+**Once the note is sent, the release's URL is left on the release issue as a comment.** The
+umbrella that gathered the release's work is where a reader of the release looks for what became
+of it, and the comment is the line that takes them to the note.
+
+```markdown
+# Release Note
+
+https://github.com/<owner>/<repo>/releases/tag/<tag>
+```
+
+**The comment is the heading, a blank line and the URL, and nothing else.**
+
+- **The URL is the tag's, never the release's own.** A draft's `html_url` is the
+  `untagged-<hash>` form, which changes on every edit.
+  The tag's form is fixed by the tag and is the address the release will have, so a comment
+  posted while the release is still a draft is already right. Posting on a draft is therefore
+  allowed
+- **The release issue is the open issue titled ``⛱️ Release `<tag>` ``, where `<tag>` is the
+  release's title — the version itself.** A search by title also returns closed issues of other
+  releases, so it is narrowed to open issues and the titles are compared whole:
+
+  ```sh
+  gh issue list --state open --search '<tag> in:title' --json number,title
+  ```
+
+- **A comment whose body begins with `# Release Note` means it is already there, and nothing is
+  posted.** Comments of any other kind do not change that: the check reads for that one heading
+  and ignores the rest. Without such a comment, one is posted:
+
+  ```sh
+  gh issue view <number> --json comments --jq '.comments[].body'
+  gh issue comment <number> --body-file <path>
+  ```
+
+- **The comment is posted without being shown first.** Its form is fixed and holds nothing
+  written for the occasion, so there is nothing to approve. The body of the release is
+  confirmed before it goes, as ever
+- **Where no open issue carries that title, nothing is posted and the absence is reported.** A
+  release without its umbrella is a fact for the person to settle, and a comment placed on the
+  nearest issue would put the URL where nobody looks for it
 
 ## Out of scope
 
