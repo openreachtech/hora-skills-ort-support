@@ -56,8 +56,9 @@
     "jest": "^30.5.2"
   },
   "overrides": {
-    "glob": "^14.0.2",
-    "minimatch": "^11.0.1"
+    "cross-spawn": "^7.1.2",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   },
   "allowScripts": {
     "@parcel/watcher": false,
